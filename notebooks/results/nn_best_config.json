@@ -1,0 +1,20 @@
+{
+  "encoding": "sincos",
+  "hidden": [
+    128,
+    64
+  ],
+  "dropout": 0.1,
+  "lr": 0.001,
+  "weight_decay": 0.001,
+  "batch": 256,
+  "final_epochs": 28,
+  "target": "casual, standardized with the training mean and sd",
+  "seed": 4021,
+  "cv_RMSE_mean": 17.59650558195355,
+  "cv_RMSE_sd": 2.3217489426214084,
+  "nested_RMSE_mean": 17.9956755258708,
+  "nested_RMSE_sd": 2.0028679737098884,
+  "nested_MAE_mean": 10.406760597229004,
+  "nested_R2_mean": 0.8664802789688111
+}

@@ -1,0 +1,2 @@
+student,model,family,validation,library,R2,R2_sd,RMSE,RMSE_sd,MAE,MAE_sd,n_combinations_searched,best_params
+Luke Hakso,Neural network,neural network,"nested 5x3 GroupKFold on dteday, seed 4021",PyTorch MLP,0.8664802789688111,0.003811991451494689,17.9956755258708,2.0028679737098884,10.406760597229004,0.8146371897798674,32,"{""encoding"": ""sincos"", ""hidden"": [128, 64], ""dropout"": 0.1, ""lr"": 0.001, ""weight_decay"": 0.001, ""final_epochs"": 28}"
