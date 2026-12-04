@@ -1,0 +1,15 @@
+{
+  "penalized_linear": {
+    "level": "hour_slopes",
+    "penalty": "Ridge",
+    "alpha": 0.03,
+    "log": true
+  },
+  "svr": {
+    "kernel": "rbf",
+    "C": 10,
+    "epsilon": 0.15,
+    "gamma": 0.01,
+    "features": "base"
+  }
+}
