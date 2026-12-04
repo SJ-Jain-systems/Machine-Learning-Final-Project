@@ -1,9 +1,11 @@
 import pandas as pd, numpy as np, os, hashlib
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RAW  = os.path.join(REPO, "data", "Original Data")
-OUT  = os.path.join(REPO, "data")
-os.makedirs(OUT, exist_ok=True)
+RAW  = os.path.join(REPO, "data", "original_data")
+OUT  = {"analysis_set_hour": os.path.join(REPO, "data", "analysis_set"),
+        "reporting_set_hour": os.path.join(REPO, "data", "reporting_set_holdout")}
+for d in OUT.values():
+    os.makedirs(d, exist_ok=True)
 
 SEED = 4021
 day  = pd.read_csv(os.path.join(RAW, "day.csv"),  parse_dates=["dteday"])
@@ -32,12 +34,12 @@ hour_rep = hour_rep.drop(columns=DROP)
 hour_ana = hour_ana.drop(columns=DROP)
 
 for name, df in [("reporting_set_hour", hour_rep), ("analysis_set_hour", hour_ana)]:
-    p = os.path.join(OUT, name + ".csv")
+    p = os.path.join(OUT[name], name + ".csv")
     df.to_csv(p, index=False, date_format="%Y-%m-%d")
     with open(p, "rb") as f: h = hashlib.sha256(f.read()).hexdigest()
     print(f"{name:22s} rows={len(df):6d}  cols={df.shape[1]:2d}  sha256={h}")
 
-report_dates.dt.strftime("%Y-%m-%d").to_csv(os.path.join(OUT, "reporting_set_dates.txt"),
+report_dates.dt.strftime("%Y-%m-%d").to_csv(os.path.join(OUT["reporting_set_hour"], "reporting_set_dates.txt"),
                                             index=False, header=False)
 
 print("\n--- split check ---")

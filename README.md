@@ -31,8 +31,15 @@ data/
 │                            reporting_set_dates.txt
 ├── make_reporting_set.py
 └── SHA256SUMS.txt
-NOTEBOOKS/                   One final notebook per member
+notebooks/                   One final notebook per member
+├── Thomas_Gao_PenalizedLinear_SVM.ipynb
+├── Shreyans_Jain_RandomForest_GradientBoosting.ipynb
+├── neural_network_luke.ipynb
+└── results/                 Each member's results CSV, search leaderboards, figures/
 ```
+
+Each notebook runs from the `notebooks/` folder or the repo root and reads only
+`data/analysis_set/analysis_set_hour.csv`.
 
 ## Split
 
@@ -42,18 +49,18 @@ both sides. Verified: zero date overlap.
 
 ```bash
 python3 data/make_reporting_set.py      # regenerate from original_data/
-cd data && sha256sum -c SHA256SUMS.txt  # verify unchanged
+cd data && sha256sum -c SHA256SUMS.txt  # verify the files are byte-identical
 ```
 
 The reporting set is untouched until final evaluation.
 
 ## Individual Assignments
 
-| Student | Slot | Models |
-|---|---|---|
-| Luke Hakso | 3 | Neural network (PyTorch) |
-| Thomas Gao | 1 | Penalized linear (Ridge/Lasso/ElasticNet) + SVM |
-| Shreyans Jain | 2 | Random Forest + Gradient Boosting |
+| Student | Slot | Models | Notebook |
+|---|---|---|---|
+| Luke Hakso | 3 | Neural network (PyTorch) | `neural_network_luke.ipynb` |
+| Thomas Gao | 1 | Penalized linear regression (Ridge/Lasso/ElasticNet) + support vector regression (RBF `SVR`) | `Thomas_Gao_PenalizedLinear_SVM.ipynb` |
+| Shreyans Jain | 2 | Random Forest + Gradient Boosting | `Shreyans_Jain_RandomForest_GradientBoosting.ipynb` |
 
 All train on the analysis set only.
 
